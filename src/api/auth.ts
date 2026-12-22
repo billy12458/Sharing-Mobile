@@ -25,3 +25,37 @@ export async function login(payload: LoginPayload) {
 
   return response.data
 }
+
+export interface RegisterPayload {
+  userName: string
+  password: string
+  email: string
+  phone: string
+}
+
+export interface RegisterResult {
+  userName?: string
+  userId?: string
+  startTime?: string
+}
+
+export async function sendRegisterEmailCode(email: string, turnstileToken: string) {
+  const response = await api.post<ApiResponse<null>>(
+    '/forget/register',
+    { email, turnstileToken },
+  )
+
+  return response.data
+}
+
+export async function register(
+  payload: RegisterPayload,
+  code: string,
+) {
+  const response = await api.post<ApiResponse<RegisterResult>>(
+    `/register?code=${encodeURIComponent(code)}`,
+    payload,
+  )
+
+  return response.data
+}

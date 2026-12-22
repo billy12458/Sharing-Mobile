@@ -46,7 +46,7 @@ const routes: RouteRecordRaw[] = [
     meta: { title: "login" },
   },
   {
-    path: "/register",
+    path: "/register/sure",
     name: "register",
     component: () => import("@/views/Register.vue"),
     meta: { title: "register" },

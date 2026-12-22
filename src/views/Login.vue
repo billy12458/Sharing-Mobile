@@ -43,7 +43,8 @@ async function handleLoginSuccess() {
 function handleForgotPassword() {
 }
 
-function handleRegister() {
+async function handleRegister() {
+  await router.push({ name: 'register' })
 }
 </script>
 
