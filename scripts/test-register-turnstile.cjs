@@ -27,6 +27,12 @@ async function testRegistration() {
   })
   vm.runInContext(compileScript('src/views/Register.vue'), context)
   const run = code => vm.runInContext(code, context)
+  for (const email of ['user@example.com', 'user+test@example.com', 'user@mail.example.info', "o'connor@example.museum"]) {
+    assert.equal(run(`validateEmail(${JSON.stringify(email)})`), true, `Valid email rejected: ${email}`)
+  }
+  for (const email of ['not-an-email', 'user@@example.com', 'user@example', 'user @example.com', '.user@example.com', 'user..name@example.com', 'user@-example.com', 'user@example..com']) {
+    assert.equal(run(`validateEmail(${JSON.stringify(email)})`), false, `Invalid email accepted: ${email}`)
+  }
   run("form.email = 'user@example.com'; agreed.value = true")
   await run('openActivation()')
   assert.equal(requests.length, 0, 'No token must block registration')

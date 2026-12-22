@@ -59,6 +59,7 @@
     </div>
 
     <van-dialog v-model:show="activateVisible" :title="t('auth.activateTitle')" :show-cancel-button="true"
+      width="min(480px, calc(100vw - 24px))"
       :before-close="handleActivateClose" @closed="resetCaptcha">
       <div class="activate-body">
         <van-field :model-value="activationEmail" readonly :label="t('auth.email')" />
@@ -154,8 +155,15 @@ function validateRepeatPassword(value: string) {
 }
 
 function validateEmail(value: string) {
-  return /^([a-zA-Z0-9_-])+@([a-zA-Z0-9_-])+((\.[a-zA-Z0-9_-]{2,3}){1,2})$/.test(
-    value,
+  const parts = value.split('@')
+  if (parts.length !== 2) return false
+  const [local, domain] = parts
+  if (!local || local.length > 64 || value.length > 254) return false
+  if (!/^[a-zA-Z0-9.!#$%&'*+/=?^_`{|}~-]+$/.test(local)) return false
+  if (local.startsWith('.') || local.endsWith('.') || local.includes('..')) return false
+  const labels = domain.split('.')
+  return labels.length >= 2 && labels.every(label =>
+    /^[a-zA-Z0-9](?:[a-zA-Z0-9-]{0,61}[a-zA-Z0-9])?$/.test(label),
   )
 }
 

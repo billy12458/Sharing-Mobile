@@ -388,7 +388,7 @@ function pickAnnouncement() {
 }
 
 function goRegister() {
-  router.push('/register')
+  router.push({ name: 'register' })
 }
 
 function goUserStatement() {
